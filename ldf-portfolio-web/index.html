@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LIN WEIKAI — Participatory Design & Intercultural Dialogue Portfolio (JP / EN).">
+  <meta name="theme-color" content="#F7F7F3">
+  <title>LIN WEIKAI — Community &amp; Co-creation Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Caveat:wght@400;600&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232A7B62'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23F7F7F3'%3ELW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <div class="site-header__left">
+        <a class="brand" href="#/" data-route="home" aria-label="LIN WEIKAI Home">LIN WEIKAI</a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#work" data-nav-target="research-map">Work</a>
+          <a href="#research" data-nav-target="research-map">Research</a>
+          <a href="#about" data-nav-target="why-it-matters">About</a>
+          <a href="#cv" data-open-cv>CV</a>
+          <a href="#contact" data-nav-target="site-footer">Contact</a>
+        </nav>
+      </div>
+      <div class="site-header__right">
+        <button class="locale-toggle" type="button" data-locale-toggle aria-label="Switch language between Japanese and English">
+          <span class="locale-toggle__item" data-lang-label="ja">JP</span>
+          <span class="locale-toggle__sep">/</span>
+          <span class="locale-toggle__item" data-lang-label="en">EN</span>
+        </button>
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-open>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-menu>
+    <div class="mobile-menu__inner">
+      <div class="mobile-menu__head">
+        <a class="brand" href="#/" data-route="home" data-menu-close-link>LIN WEIKAI</a>
+        <button class="mobile-menu__close" type="button" data-menu-close>Close &times;</button>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+        <a href="#work" data-nav-target="research-map" data-menu-close-link>Work</a>
+        <a href="#research" data-nav-target="research-map" data-menu-close-link>Research</a>
+        <a href="#future" data-nav-target="future-vision" data-menu-close-link>Future</a>
+        <a href="#cv" data-open-cv data-menu-close-link>CV</a>
+      </nav>
+      <div class="mobile-menu__sub">
+        <p class="mobile-menu__kicker">PROJECTS</p>
+        <a href="#/project/01" data-route="project-01" data-menu-close-link>01 · Language Learning</a>
+        <a href="#/project/02" data-route="project-02" data-menu-close-link>02 · Tangible Interaction</a>
+        <a href="#/project/03" data-route="project-03" data-menu-close-link>03 · Dialogue &amp; Co-creation</a>
+      </div>
+      <div class="mobile-menu__footer">
+        <button class="locale-toggle locale-toggle--menu" type="button" data-locale-toggle aria-label="Switch language">
+          <span class="locale-toggle__item" data-lang-label="ja">JP</span>
+          <span class="locale-toggle__sep">/</span>
+          <span class="locale-toggle__item" data-lang-label="en">EN</span>
+        </button>
+        <a class="mobile-menu__email" href="mailto:yuki.fmba@gmail.com">yuki.fmba@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="app" class="app-main" tabindex="-1"></main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="site-footer__inner">
+      <a class="footer-brand" href="#/" data-route="home">LIN WEIKAI</a>
+      <p class="footer-descriptor">Design Research / Community Co-design</p>
+      <div class="footer-links">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button class="footer-email-btn" type="button" data-copy-email="yuki.fmba@gmail.com" title="Click to copy email">
+          <span class="footer-email-label">Email:</span> <strong>yuki.fmba@gmail.com</strong>
+        </button>
+        <button class="locale-toggle locale-toggle--footer" type="button" data-locale-toggle aria-label="Switch language">
+          <span class="locale-toggle__item" data-lang-label="ja">JP</span>
+          <span class="locale-toggle__sep">/</span>
+          <span class="locale-toggle__item" data-lang-label="en">EN</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Storyboards, Process Boards & Prototypes -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__panel">
+      <div class="lightbox__bar">
+        <span class="lightbox__counter" data-lightbox-counter>1 / 1</span>
+        <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close viewer">Close &times;</button>
+      </div>
+      <div class="lightbox__stage">
+        <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous image">&#8592;</button>
+        <img class="lightbox__img" data-lightbox-img src="" alt="">
+        <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next image">&#8594;</button>
+      </div>
+      <div class="lightbox__meta">
+        <p class="lightbox__title" data-lightbox-title></p>
+        <p class="lightbox__caption" data-lightbox-caption></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Academic Profile / CV Modal -->
+  <div class="modal-sheet" id="cv-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Profile and CV">
+    <div class="modal-sheet__backdrop" data-cv-close></div>
+    <div class="modal-sheet__panel">
+      <div class="modal-sheet__head">
+        <div>
+          <p class="modal-sheet__kicker" data-cv-kicker>PROFILE &amp; RESEARCH OVERVIEW</p>
+          <h2 class="modal-sheet__title">LIN WEIKAI</h2>
+        </div>
+        <button class="modal-sheet__close" type="button" data-cv-close aria-label="Close">Close &times;</button>
+      </div>
+      <div class="modal-sheet__body" data-cv-body></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
