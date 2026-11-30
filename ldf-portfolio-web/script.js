@@ -544,7 +544,7 @@
                 <p class="practice-body">${esc(d.practice.wsBody)}</p>
               </div>
               <figure class="practice-figure">
-                <button class="practice-img-btn" type="button" data-route="project-03" aria-label="Open Project 03">
+                <button class="practice-img-btn" type="button" data-zoom-group="practice" data-zoom-index="0" aria-label="Expand workshop record">
                   <img src="assets/practice-workshop.png" alt="${esc(d.practice.wsCaption)}" loading="lazy">
                 </button>
                 <figcaption class="practice-caption">${esc(d.practice.wsCaption)}</figcaption>
@@ -553,7 +553,7 @@
 
             <div class="practice-row">
               <figure class="practice-figure">
-                <button class="practice-img-btn practice-img-btn--mplus" type="button" data-zoom-group="practice" data-zoom-index="0" aria-label="Expand M+ Hong Kong photo">
+                <button class="practice-img-btn practice-img-btn--mplus" type="button" data-zoom-group="practice" data-zoom-index="1" aria-label="Expand M+ Hong Kong photo">
                   <img src="assets/practice-mplus.jpg" alt="${esc(d.practice.mplusTitle)}" loading="lazy">
                 </button>
               </figure>
@@ -985,7 +985,10 @@
       ];
     }
     if (group === "practice") {
-      return [{ src: "assets/practice-mplus.jpg", title: dict.home.practice.mplusTitle, caption: dict.home.practice.mplusKicker }];
+      return [
+        { src: "assets/practice-workshop.png", title: dict.home.practice.wsTitle, caption: dict.home.practice.wsCaption },
+        { src: "assets/practice-mplus.jpg", title: dict.home.practice.mplusTitle, caption: dict.home.practice.mplusKicker }
+      ];
     }
     if (group === "p01-phones") {
       return dict.projects["project-01"].sec02.phones.map((ph) => ({ src: ph.src, title: ph.label, caption: ph.sub }));

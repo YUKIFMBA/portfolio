@@ -35,6 +35,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 24px);
   background: var(--surface-page);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -47,6 +49,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  width: 100%;
 }
 
 body.no-scroll { overflow: hidden; }
@@ -715,11 +718,12 @@ html[lang="en"] .hero-thesis {
 }
 .why-source {
   font-size: 12.5px;
+  line-height: 1.55;
   color: var(--text-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  width: max-content;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   border-bottom: 1px solid transparent;
   transition: color 180ms ease, border-color 180ms ease;
 }
@@ -1626,13 +1630,30 @@ html[lang="en"] .hero-thesis {
   color: var(--text-secondary);
 }
 
+/* Prevent CSS Grid children (especially horizontally scrollable diagrams or long English words) from expanding past viewport */
+.section-shell > *,
+.project-header > *,
+.project-section > *,
+.why-top > *,
+.why-charts > *,
+.practice-row > *,
+.future-grid > *,
+.bg-split > *,
+.p03-process-grid > *,
+.outcome-photo-split > *,
+.outcome-bottom > * {
+  min-width: 0;
+}
+
 /* Native Responsive Double Diamond Diagram */
 .dd-card {
   background: var(--surface-white);
   border: 1px solid var(--border-default);
   padding: 24px 20px;
   margin-bottom: 40px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .dd-svg {
   width: 100%;
@@ -1953,9 +1974,31 @@ html[lang="en"] .hero-thesis {
     margin-bottom: 22px;
   }
   .hero-body { grid-template-columns: 1fr; }
-  .hero-title { font-size: 66px; }
+  .hero-copy { max-width: 100%; }
+  .hero-kicker { font-size: 11px; letter-spacing: 0.06em; }
+  .hero-title { font-size: clamp(48px, 15.5vw, 66px); }
   .hero-thesis { font-size: 23px; margin-top: 18px; }
-  html[lang="en"] .hero-thesis { font-size: 21px; }
+  .practice-big-title { font-size: clamp(40px, 11.5vw, 52px); }
+
+  /* Let English copy wrap naturally on mobile without forced desktop line breaks */
+  html[lang="en"] .hero-thesis {
+    font-size: 21px;
+    white-space: normal;
+  }
+  html[lang="en"] .hero-desc,
+  html[lang="en"] .why-question,
+  html[lang="en"] .map-desc,
+  html[lang="en"] .future-thesis,
+  html[lang="en"] .sec-thesis {
+    white-space: normal;
+  }
+  h1, h2, h3, h4, p, a, span {
+    overflow-wrap: break-word;
+  }
+  .why-question { font-size: 24px; }
+  .map-title { font-size: 22px; }
+  .dd-card { padding: 14px 12px; }
+  .dd-svg { min-width: 640px; }
 
   /* Mobile Staggered Research Map Circles (Matching Figma 24:127 generous margins!) */
   .map-head { flex-direction: column; }
