@@ -10,12 +10,18 @@ window.PORTFOLIO_DATA = {
     cv: {
       kicker: "PROFILE & RESEARCH DIRECTION",
       summary: "広東省出身。言語や文化の違いが人との関わりに与える影響を出発点に、言語学習プロトタイプ（UI/UX・NFC＋AR）から多文化共創ワークショップへと探究を展開しています。",
+      cert: {
+        src: "assets/jlpt-n1-cert.jpg",
+        title: "日本語能力試験（JLPT）N1 認定結果及び成績に関する証明書",
+        caption: "2023年7月実施 · 合格（総合得点 104 / 180）"
+      },
       rows: [
+        { label: "学歴", value: "北京師範大学 デジタルメディア技術専攻（2022年卒業）" },
         { label: "研究テーマ", value: "異文化間の対話と参加型共創を支える場・ルール・メディアの設計" },
         { label: "三段階の実践", value: "01 広東語学習アプリ UI/UX → 02 NFC＋AR プロトタイプ → 03 多文化共創ワークショップ（試行）" },
         { label: "フィールド記録", value: "香港 M+ での対面対話・描画フォーマットによる経験の可視化" },
-        { label: "使用言語", value: "日本語 / 英語 / 中国語（普通話・広東語）" },
-        { label: "連絡先", value: "yuki.fmba@gmail.com" }
+        { label: "語学・資格", value: "日本語（{JLPT_N1}） / 英語 / 中国語（普通話・広東語）", certLabel: "JLPT N1", certHint: "合格証明書" },
+        { label: "連絡先", value: "yuki.fmba@gmail.com", isEmail: true }
       ]
     },
     home: {
@@ -355,12 +361,18 @@ window.PORTFOLIO_DATA = {
     cv: {
       kicker: "PROFILE & RESEARCH DIRECTION",
       summary: "Raised in Guangdong, I explore how differences in language and culture shape human connection—evolving from language-learning UI/UX and tangible NFC + AR prototypes to participatory intercultural co-creation workshops.",
+      cert: {
+        src: "assets/jlpt-n1-cert.jpg",
+        title: "Japanese-Language Proficiency Test (JLPT) N1 Certificate of Result and Scores",
+        caption: "July 2023 · Passed (Total Score 104 / 180)"
+      },
       rows: [
+        { label: "Education", value: "Beijing Normal University · Digital Media Technology (Graduated 2022)" },
         { label: "Research Focus", value: "Designing spaces, rules, and media that support intercultural dialogue and participatory co-creation" },
         { label: "Three Practices", value: "01 Cantonese Learning App UI/UX → 02 NFC + AR Prototype → 03 Intercultural Co-creation Workshop (Pilot)" },
         { label: "Field Record", value: "Face-to-face dialogues and tablet-assisted visual storytelling at M+ Museum, Hong Kong" },
-        { label: "Languages", value: "Japanese / English / Chinese (Mandarin & Cantonese)" },
-        { label: "Contact", value: "yuki.fmba@gmail.com" }
+        { label: "Languages", value: "Japanese ({JLPT_N1}) / English / Chinese (Mandarin & Cantonese)", certLabel: "JLPT N1", certHint: "Certificate" },
+        { label: "Contact", value: "yuki.fmba@gmail.com", isEmail: true }
       ]
     },
     home: {

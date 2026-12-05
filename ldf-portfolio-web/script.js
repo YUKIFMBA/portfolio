@@ -1010,6 +1010,9 @@
     if (group === "p03-sketches") {
       return dict.projects["project-03"].sec02.sketches.map((sk) => ({ src: sk.src, title: sk.title, caption: sk.sub }));
     }
+    if (group === "cv-cert" && dict.cv && dict.cv.cert) {
+      return [{ src: dict.cv.cert.src, title: dict.cv.cert.title, caption: dict.cv.cert.caption }];
+    }
     return [];
   }
 
@@ -1040,19 +1043,32 @@
   function closeLightbox() {
     lightboxEl.classList.remove("is-open");
     lightboxEl.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("no-scroll");
+    if (!cvModalEl.classList.contains("is-open") && !menuEl.classList.contains("is-open")) {
+      document.body.classList.remove("no-scroll");
+    }
   }
 
   /* ------------------------------------------------------------------------
      CV Modal & Mobile Menu
      ------------------------------------------------------------------------ */
+  function renderCVRowValue(r) {
+    if (r.isEmail) {
+      return `<button class="cv-email-btn" type="button" data-copy-email="${esc(r.value)}">${esc(r.value)}</button>`;
+    }
+    if (r.value.includes("{JLPT_N1}")) {
+      const btn = `<button class="cv-cert-trigger" type="button" data-zoom-group="cv-cert" data-zoom-index="0" title="${esc(r.certHint || "Certificate")}">${esc(r.certLabel || "JLPT N1")}<span class="cv-cert-trigger__badge">${esc(r.certHint || "Certificate")} ↗</span></button>`;
+      return esc(r.value).replace("{JLPT_N1}", btn);
+    }
+    return esc(r.value);
+  }
+
   function openCV() {
     const cv = window.PORTFOLIO_DATA[state.lang].cv;
     cvModalEl.querySelector("[data-cv-kicker]").textContent = cv.kicker;
     cvModalEl.querySelector("[data-cv-body]").innerHTML = `
       <p class="cv-summary">${esc(cv.summary)}</p>
       <dl class="cv-list">
-        ${cv.rows.map((r) => `<div class="cv-row"><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join("")}
+        ${cv.rows.map((r) => `<div class="cv-row"><dt>${esc(r.label)}</dt><dd>${renderCVRowValue(r)}</dd></div>`).join("")}
       </dl>
     `;
     cvModalEl.classList.add("is-open");
